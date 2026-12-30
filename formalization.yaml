@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalization of Erdős Problem #293 Upper Bound (v(k) ≤ exp(exp(Ck)))"
+  description: >-
+    A complete, self-contained Lean 4 formalization of the classical double-exponential
+    upper bound Erdos293.erdos_293.upper_bound in FormalConjectures/ErdosProblems/293.lean:
+    there exist C > 0 and K ≥ 1 such that for every k ≥ K there is a least integer m > 1
+    not occurring in any strictly increasing k-term unit fraction decomposition of 1, and
+    m ≤ exp(exp(C * k)). The proof explicitly takes C = 3 and K = 1, proving the Sylvester-type
+    prefix product bound ∏_{j<r} n_j ≤ (k + 1)^(2^r - 1) so every occurring denominator is at
+    most (k + 1)^(2^k).
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11B75"]
+
+sources:
+  - title: "Optimal bounds for the length and number of unit fraction representations"
+    authors:
+      - "Thomas F. Bloom"
+      - "Wouter van Doorn"
+    id: "https://www.erdosproblems.com/static/UnitFractions.pdf"
+    type: "article"
+    location: "Appendix A"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formalizes the classical double-exponential upper bound log log v(k) ≪ k
+      (explicitly v(k) ≤ exp(exp(3k)) for all k ≥ 1).
+  - title: "Formal Conjectures: ErdosProblems/293.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/293.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/293.lean"
+    relationship: "other"
+    note: >-
+      Pinned upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a;
+      Challenge.lean and Erdos293.lean match Decomposition, Occurs, IsFirstMissing,
+      and erdos_293.upper_bound word-for-word.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/293.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves erdos_293.upper_bound in google-deepmind/formal-conjectures at commit
+      384a0d0e79b08027ae992a3feda8fa75c794806a.
+
+status:
+  scope: >-
+    Proves Erdos293.erdos_293.upper_bound with zero sorry, zero native_decide,
+    no weakened hypotheses, and standard Lean axioms [propext, Classical.choice,
+    Quot.sound] only. The lower bound Erdos293.erdos_293.lower_bound is not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      framework: "Lean 4 + Mathlib v4.36.0"
+      tool_setup: >-
+        Lean 4.36.0 formalization with Mathlib v4.36.0, local lake build and
+        #print axioms audit, and comparator.json configured for Palomar CI Comparator
+        verification against Challenge and Solution.
+      cost:
+        wall_time: "~3 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple Silicon macOS)"
+      prompting_notes: >-
+        Elementary remainder-bound proof via Nat.mul_le_mul and prefix product
+        induction, Nat.find existence of IsFirstMissing, and elementary exp bounds
+        with C = 3, K = 1.
+  spend_usd: "not tracked"
+  notes: >-
+    Formalized in Lean 4.36.0 and verified locally via lake build and #print axioms
+    (standard axioms only), with comparator.json configured for Palomar Comparator.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Definitions Decomposition, Occurs, IsFirstMissing and theorem statement
+    Erdos293.erdos_293.upper_bound in Challenge.lean and Erdos293.lean were checked
+    word-for-word against google-deepmind/formal-conjectures at commit
+    384a0d0e79b08027ae992a3feda8fa75c794806a (FormalConjectures/ErdosProblems/293.lean).
+
+alignment:
+  namespace: "Erdos293"
+  statements:
+    - source: "Bloom & van Doorn, Appendix A (classical bound log log v(k) ≪ k)"
+      lean: "Erdos293.erdos_293.upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to Erdos293.erdos_293.upper_bound in
+        google-deepmind/formal-conjectures (commit
+        384a0d0e79b08027ae992a3feda8fa75c794806a).
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Thomas F. Bloom, Wouter van Doorn, Quanyu Tang, and Paul Erdős.
